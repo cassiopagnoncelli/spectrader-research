@@ -22,7 +22,7 @@ check: build
 	@rm -rf ${PACKAGE_NAME}.Rcheck
 
 install: build
-	@Rscript -e 'print(.libPaths())'
+	@${Rscript} -e 'print(.libPaths())'
 	@mkdir -p ${PACKAGE_LIB}
 	${R} CMD INSTALL \
 		--library=${PACKAGE_LIB} \
